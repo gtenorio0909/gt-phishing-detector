@@ -15,3 +15,15 @@ def check_reply_to(fields):
     if reply_to and reply_to != sender:
         return f"Reply-To domain ({reply_to}) differs from From domain ({sender})"
     return None
+    
+    
+FAILED_RESULTS = {"fail", "softfail"}
+
+
+def check_authentication(fields):
+    """Flag emails whose sender checks failed (SPF or DMARC)."""
+    auth = fields["auth"]
+    failed = [name.upper() for name in ("spf", "dmarc") if auth[name] in FAILED_RESULTS]
+    if failed:
+        return "Sender verification failed: " + ", ".join(failed)
+    return None
