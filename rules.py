@@ -11,11 +11,14 @@ def get_domain(address_field):
 
 def check_reply_to(fields):
     """Flag emails where replies would go to a different domain than the sender."""
+    if fields.get("is_mailing_list"):
+        return None  # mailing lists set Reply-To to themselves on purpose
     sender = get_domain(fields["from"])
     reply_to = get_domain(fields["reply_to"])
     if reply_to and reply_to != sender:
         return f"Reply-To domain ({reply_to}) differs from From domain ({sender})"
     return None
+
     
     
 FAILED_RESULTS = {"fail", "softfail"}
@@ -52,6 +55,8 @@ def check_link_mismatch(fields):
             continue
         shown_domain = shown.group(1)
         real_domain = get_real_domain(link["url"])
+        if not real_domain:
+            continue
         if real_domain != shown_domain and not real_domain.endswith("." + shown_domain):
             return f"Link shows {shown_domain} but goes to {real_domain}"
     return None
