@@ -2,7 +2,7 @@
 
 A Python command-line tool that reads a saved email (`.eml`) and prints a verdict (phishing or legitimate), a 0-100 score, and the reasons behind it.
 
-> **AI-assisted project.** I designed the plan, ran every command, and debugged the results. Claude (Anthropic) wrote most of the code and explained it step by step as I typed and ran it. I can walk through every part.
+> **AI-assisted project.** I designed the plan, ran every command, and debugged the results. Claude (Anthropic) wrote most of the code and explained it step by step as I typed and ran it.
 
 **Result:** 97.3% precision and 91.2% recall on 702 held-out emails (159 phishing), with a reason listed for every verdict.
 
