@@ -15,7 +15,7 @@ test_text = [bodies[i] for i in test_positions]
 test_labels = [labels[i] for i in test_positions]
 
 # Add our modern emails. Each one counts for several old ones, because there are so few of them.
-MODERN_WEIGHT = 10
+MODERN_WEIGHT = 1
 modern_train, _ = load_modern()
 weights = [1] * len(train_text) + [MODERN_WEIGHT] * len(modern_train)
 train_text += [parse_email(msg)["body"].strip() for msg, _ in modern_train]

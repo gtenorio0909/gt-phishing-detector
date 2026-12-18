@@ -9,13 +9,18 @@ def get_domain(address_field):
     return address.rpartition("@")[2].lower()
 
 
+def registered_domain(domain):
+    """'news.subaru.com' -> 'subaru.com'. Simple version: wrong for endings like .co.uk."""
+    return ".".join(domain.split(".")[-2:])
+
+
 def check_reply_to(fields):
     """Flag emails where replies would go to a different domain than the sender."""
     if fields.get("is_mailing_list"):
         return None  # mailing lists set Reply-To to themselves on purpose
     sender = get_domain(fields["from"])
     reply_to = get_domain(fields["reply_to"])
-    if reply_to and reply_to != sender:
+    if reply_to and registered_domain(reply_to) != registered_domain(sender):
         return f"Reply-To domain ({reply_to}) differs from From domain ({sender})"
     return None
 
